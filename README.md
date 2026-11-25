@@ -1,5 +1,7 @@
 # lockfloor
 
+<img src=".github/hero.webp" alt="A brass-edged spirit level resting across two rough wooden planks beside a folding brass ruler, with sawdust on a workbench by a window." width="100%">
+
 Raise the lower bounds in `pyproject.toml` to the versions uv's resolver actually locks together.
 
 **The new floor comes from `uv lock --upgrade`, never from "latest on PyPI".** The latest release of each package, picked one by one, is a set nobody has resolved; it can be uninstallable as a whole, or uninstallable on a Python version the project still supports. lockfloor upgrades the lock in a scratch copy of the workspace, reads what uv chose from that `uv.lock`, and moves each `>=` (or `~=`) up to it. If uv cannot resolve it, lockfloor does not write it.
